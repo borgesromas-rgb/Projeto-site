@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delicious Fast Food | Itapiúna, CE</title>
+  <meta name="description" content="Cardápio digital da Delicious Fast Food, em Itapiúna, Ceará. Monte seu pedido e finalize pelo WhatsApp.">
+  <meta name="theme-color" content="#15120F">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/logo.webp">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#cardapio">Ir para o cardápio</a>
+
+  <header class="topo">
+    <a href="#inicio" class="logo" aria-label="Delicious Fast Food, início">
+      <img src="assets/images/logo.webp" alt="Delicious Fast Food" width="60" height="60">
+    </a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#inicio">Início</a>
+      <a href="#cardapio">Cardápio</a>
+      <a href="#loja">Loja</a>
+    </nav>
+    <button id="abrir-carrinho" class="btn-carrinho" type="button" aria-controls="carrinho">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+      <span class="rotulo">Carrinho</span>
+      <span id="contador" class="contador">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Foto de fundo da seção inicial: assets/images/banner.jpg -->
+    <section id="inicio" class="hero">
+      <div class="hero-midia" aria-hidden="true"></div>
+      <div class="hero-texto">
+        <h1>Delicious</h1>
+        <p class="destaque">Escolha seu lanche, monte do seu jeito e peça pelo WhatsApp.</p>
+        <a class="btn btn-primario" href="#cardapio">Ver cardápio</a>
+      </div>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-populares">
+      <h2 id="t-populares">Mais pedidos</h2>
+      <div id="populares" class="grade"></div>
+    </section>
+
+    <section class="bloco">
+      <div class="chamada">
+        <h2>Pronto para pedir?</h2>
+        <a class="btn btn-escuro" href="#cardapio">Escolher produtos</a>
+      </div>
+    </section>
+
+    <section id="cardapio" class="bloco" aria-labelledby="t-cardapio">
+      <h2 id="t-cardapio">Cardápio</h2>
+      <div id="filtros" class="filtros" role="group" aria-label="Filtrar por categoria"></div>
+      <div id="grade-cardapio" class="grade"></div>
+    </section>
+
+    <section id="loja" class="bloco loja" aria-labelledby="t-loja">
+      <div>
+        <h2 id="t-loja">Sobre a loja</h2>
+        <p class="muted">Delicious Fast Food, em Itapiúna, Ceará, Brasil.</p>
+        <p><a data-ig href="#" target="_blank" rel="noopener"><span data-ig-usuario></span> no Instagram</a></p>
+        <a class="btn btn-sec" data-maps href="#" target="_blank" rel="noopener">Abrir no Google Maps</a>
+        <h3>Horário de funcionamento</h3>
+        <ul id="horarios" class="horarios"></ul>
+      </div>
+      <iframe id="mapa" title="Mapa da Delicious Fast Food em Itapiúna" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-grade">
+      <div>
+        <strong class="logo-marca">Delicious Fast Food</strong>
+        <p class="muted">Itapiúna, Ceará, Brasil</p>
+        <a data-ig href="#" target="_blank" rel="noopener">Instagram <span data-ig-usuario></span></a>
+      </div>
+      <nav aria-label="Rodapé">
+        <a href="#inicio">Início</a>
+        <a href="#cardapio">Cardápio</a>
+        <a href="#loja">Loja</a>
+      </nav>
+    </div>
+    <p class="direitos">© <span id="ano">2026</span> Delicious Fast Food. Todos os direitos reservados.</p>
+  </footer>
+
+  <!-- Carrinho lateral -->
+  <div id="fundo" class="fundo"></div>
+  <aside id="carrinho" class="painel" role="dialog" aria-modal="true" aria-labelledby="t-carrinho">
+    <div class="painel-topo">
+      <h2 id="t-carrinho">Seu pedido</h2>
+      <button class="fechar" type="button" data-fechar="carrinho" aria-label="Fechar carrinho">×</button>
+    </div>
+    <div id="carrinho-itens" class="painel-corpo"></div>
+    <div id="resumo" class="resumo"></div>
+    <div class="painel-rodape">
+      <button id="ir-checkout" class="btn btn-primario btn-largo" type="button">Finalizar pedido</button>
+    </div>
+  </aside>
+
+  <!-- Detalhes do produto -->
+  <div id="modal-produto" class="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="m-nome">
+      <button class="fechar" type="button" data-fechar="modal-produto" aria-label="Fechar">×</button>
+      <div id="m-foto" class="modal-foto"></div>
+      <div class="modal-corpo">
+        <div>
+          <h2 id="m-nome"></h2>
+          <p id="m-desc" class="desc"></p>
+        </div>
+        <p id="m-preco" class="preco-grande"></p>
+        <fieldset>
+          <legend>Adicionais</legend>
+          <div id="m-adicionais" class="lista-opcoes"></div>
+        </fieldset>
+        <div class="linha-qtd">
+          <span>Quantidade</span>
+          <div class="stepper">
+            <button type="button" data-qtd="-1" aria-label="Diminuir">−</button>
+            <output id="m-qtd">1</output>
+            <button type="button" data-qtd="1" aria-label="Aumentar">+</button>
+          </div>
+        </div>
+        <label class="campo">Observações
+          <textarea id="m-obs" rows="2" maxlength="200" placeholder="Ex.: sem cebola"></textarea>
+        </label>
+        <button id="m-add" class="btn btn-primario btn-largo" type="button">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout -->
+  <div id="modal-checkout" class="modal" hidden>
+    <div class="modal-caixa" role="dialog" aria-modal="true" aria-labelledby="t-checkout">
+      <button class="fechar" type="button" data-fechar="modal-checkout" aria-label="Fechar">×</button>
+      <form id="form-pedido" class="modal-corpo" novalidate>
+        <h2 id="t-checkout">Finalizar pedido</h2>
+        <label class="campo">Seu nome
+          <input id="f-nome" type="text" autocomplete="name" maxlength="60">
+        </label>
+        <label class="campo">Telefone com DDD
+          <input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Somente números">
+        </label>
+        <fieldset>
+          <legend>Como prefere receber?</legend>
+          <div class="lista-opcoes">
+            <label class="opcao"><span>Entrega</span><input type="radio" name="tipo" value="entrega" checked></label>
+            <label class="opcao"><span>Retirada no local</span><input type="radio" name="tipo" value="retirada"></label>
+          </div>
+        </fieldset>
+        <label id="campo-endereco" class="campo">Endereço para entrega
+          <textarea id="f-end" rows="2" maxlength="200" placeholder="Rua, número, bairro e referência"></textarea>
+        </label>
+        <label class="campo">Forma de pagamento
+          <select id="f-pag"></select>
+        </label>
+        <label class="campo">Observações
+          <textarea id="f-obs" rows="2" maxlength="200"></textarea>
+        </label>
+        <div id="resumo-checkout" class="resumo"></div>
+        <p id="form-erro" class="msg" role="alert"></p>
+        <button class="btn btn-primario btn-largo" type="submit">Enviar pedido pelo WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="cart.js"></script>
+  <script src="checkout.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
