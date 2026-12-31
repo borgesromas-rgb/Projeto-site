@@ -3,15 +3,8 @@
    ============================================================ */
 const numeroWhatsApp = () => String(CONFIG.whatsapp || "").replace(/\D/g, "");
 
-/* Ajusta a dica do campo de telefone conforme a opção "sem DDD" */
-function atualizarTelefone() {
-  const semDdd = $("f-sem-ddd").checked;
-  $("f-tel").placeholder = semDdd ? "Número sem DDD" : "DDD + número";
-}
-
 function iniciarCheckout() {
   $("form-pedido").addEventListener("submit", enviarPedido);
-  $("f-sem-ddd").addEventListener("change", atualizarTelefone);
   document.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", atualizarTipo));
 }
 
@@ -37,20 +30,17 @@ function atualizarTipo() {
 }
 
 /* Aceita o número com ou sem o +55 e com ou sem o DDD.
-   Remove o código do país (55) quando ele aparece no número. Com 10 ou 11 dígitos começando com 55,
-   só remove se a caixa "sem o DDD" estiver marcada (pode ser DDD 55 ou código do país). */
-function normalizarTelefone(bruto, semDdd) {
-  let d = bruto.replace(/\D/g, "");
-  const codigoDoPais =
-    d.startsWith("55") && (d.length === 12 || d.length === 13 || (semDdd && (d.length === 10 || d.length === 11)));
-  if (codigoDoPais) d = d.slice(2);
-  return d;
+   Se o número começa com 55 e tem de 10 a 13 dígitos, o 55 é o código do país e é removido.
+   Números sem o 55 ficam como foram digitados. */
+function normalizarTelefone(bruto) {
+  const d = bruto.replace(/\D/g, "");
+  return d.startsWith("55") && d.length >= 10 && d.length <= 13 ? d.slice(2) : d;
 }
 
 function lerFormulario() {
   return {
     nome: $("f-nome").value.trim(),
-    telefone: normalizarTelefone($("f-tel").value, $("f-sem-ddd").checked),
+    telefone: normalizarTelefone($("f-tel").value),
     tipo: document.querySelector('input[name="tipo"]:checked').value,
     endereco: $("f-end").value.trim(),
     pagamento: $("f-pag").value,
