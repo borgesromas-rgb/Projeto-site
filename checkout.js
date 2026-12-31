@@ -6,7 +6,7 @@ const numeroWhatsApp = () => String(CONFIG.whatsapp || "").replace(/\D/g, "");
 /* Ajusta a dica do campo de telefone conforme a opção "sem DDD" */
 function atualizarTelefone() {
   const semDdd = $("f-sem-ddd").checked;
-  $("f-tel").placeholder = semDdd ? "Somente o número" : "DDD + número";
+  $("f-tel").placeholder = semDdd ? "Número sem DDD" : "DDD + número";
 }
 
 function iniciarCheckout() {
@@ -36,10 +36,19 @@ function atualizarTipo() {
   $("resumo-checkout").innerHTML = htmlResumo(entrega);
 }
 
+/* Aceita o número com ou sem o +55 e, se a caixa "sem o DDD" estiver marcada, com ou sem o DDD.
+   Remove o código do país (55) só quando o tamanho confirma que ele foi digitado. */
+function normalizarTelefone(bruto, semDdd) {
+  let d = bruto.replace(/\D/g, "");
+  if (semDdd && (d.length === 10 || d.length === 11) && d.startsWith("55")) d = d.slice(2);
+  if (!semDdd && (d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
+  return d;
+}
+
 function lerFormulario() {
   return {
     nome: $("f-nome").value.trim(),
-    telefone: $("f-tel").value.replace(/\D/g, ""),
+    telefone: normalizarTelefone($("f-tel").value, $("f-sem-ddd").checked),
     semDdd: $("f-sem-ddd").checked,
     tipo: document.querySelector('input[name="tipo"]:checked').value,
     endereco: $("f-end").value.trim(),
@@ -57,7 +66,7 @@ function validarPedido(d) {
   if (d.nome.length < 2) return "Informe seu nome.";
   if (d.semDdd) {
     if (d.telefone.length < 8 || d.telefone.length > 9) return "Informe o número sem DDD, com 8 ou 9 dígitos.";
-  } else if (d.telefone.length < 10 || d.telefone.length > 13) {
+  } else if (d.telefone.length < 10 || d.telefone.length > 11) {
     return "Informe o telefone com DDD, com 10 ou 11 dígitos.";
   }
   if (d.tipo === "entrega" && d.endereco.length < 5) return "Informe o endereço para entrega.";
