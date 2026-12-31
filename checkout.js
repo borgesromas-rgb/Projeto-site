@@ -3,8 +3,15 @@
    ============================================================ */
 const numeroWhatsApp = () => String(CONFIG.whatsapp || "").replace(/\D/g, "");
 
+/* Ajusta a dica do campo de telefone conforme a opção "sem DDD" */
+function atualizarTelefone() {
+  const semDdd = $("f-sem-ddd").checked;
+  $("f-tel").placeholder = semDdd ? "Somente o número" : "DDD + número";
+}
+
 function iniciarCheckout() {
   $("form-pedido").addEventListener("submit", enviarPedido);
+  $("f-sem-ddd").addEventListener("change", atualizarTelefone);
   document.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", atualizarTipo));
 }
 
@@ -33,6 +40,7 @@ function lerFormulario() {
   return {
     nome: $("f-nome").value.trim(),
     telefone: $("f-tel").value.replace(/\D/g, ""),
+    semDdd: $("f-sem-ddd").checked,
     tipo: document.querySelector('input[name="tipo"]:checked').value,
     endereco: $("f-end").value.trim(),
     pagamento: $("f-pag").value,
@@ -47,7 +55,11 @@ function validarPedido(d) {
     return "Há produtos indisponíveis no pedido. Remova-os para continuar.";
   }
   if (d.nome.length < 2) return "Informe seu nome.";
-  if (d.telefone.length < 10 || d.telefone.length > 13) return "Informe um telefone válido, com DDD.";
+  if (d.semDdd) {
+    if (d.telefone.length < 8 || d.telefone.length > 9) return "Informe o número sem DDD, com 8 ou 9 dígitos.";
+  } else if (d.telefone.length < 10 || d.telefone.length > 13) {
+    return "Informe o telefone com DDD, com 10 ou 11 dígitos.";
+  }
   if (d.tipo === "entrega" && d.endereco.length < 5) return "Informe o endereço para entrega.";
   if (!d.pagamento) return "Escolha a forma de pagamento.";
   if (numeroWhatsApp().length < 10) {
@@ -66,7 +78,7 @@ function montarMensagem(d) {
     "*Novo pedido*",
     "",
     `*Cliente:* ${d.nome}`,
-    `*Telefone:* ${d.telefone}`,
+    `*Telefone:* ${d.telefone}${d.semDdd ? " (sem DDD)" : ""}`,
     `*Tipo:* ${entrega ? "Entrega" : "Retirada no local"}`,
   ];
   if (entrega) linhas.push(`*Endereço:* ${d.endereco}`);

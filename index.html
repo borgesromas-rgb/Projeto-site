@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="assets/images/logo.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip" href="#cardapio">Ir para o cardápio</a>
 
   <header class="topo">
     <a href="#inicio" class="logo" aria-label="Delicious Fast Food, início">
-      <img src="assets/images/logo-delicious-sem-fundo.png" alt="Delicious Fast Food" width="60" height="60">
+      <img src="assets/images/logo.webp" alt="Delicious Fast Food" width="60" height="60">
     </a>
     <nav class="menu" aria-label="Principal">
       <a href="#inicio">Início</a>
@@ -143,9 +143,10 @@
         <label class="campo">Seu nome
           <input id="f-nome" type="text" autocomplete="name" maxlength="60">
         </label>
-        <label class="campo">Telefone com DDD
-          <input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="Somente números">
+        <label class="campo">WhatsApp para contato
+          <input id="f-tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="DDD + número">
         </label>
+        <label class="opcao"><span>Meu número não tem DDD</span><input id="f-sem-ddd" type="checkbox"></label>
         <fieldset>
           <legend>Como prefere receber?</legend>
           <div class="lista-opcoes">
@@ -171,9 +172,9 @@
 
   <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
 
-  <script src="products.js"></script>
-  <script src="cart.js"></script>
-  <script src="checkout.js"></script>
-  <script src="main.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
