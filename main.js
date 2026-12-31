@@ -5,7 +5,7 @@
 const CONFIG = {
   nomeLoja: "Delicious Fast Food",
   // Número do WhatsApp da loja, somente números, com 55 + DDD + número
-  whatsapp: "5588981833831",
+  whatsapp: "5588999311528",
   // Taxa de entrega em reais (ex.: 5). null = "A consultar"
   taxaEntrega: null,
   // Quantidade máxima por item
