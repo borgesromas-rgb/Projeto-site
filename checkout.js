@@ -36,12 +36,14 @@ function atualizarTipo() {
   $("resumo-checkout").innerHTML = htmlResumo(entrega);
 }
 
-/* Aceita o número com ou sem o +55 e, se a caixa "sem o DDD" estiver marcada, com ou sem o DDD.
-   Remove o código do país (55) só quando o tamanho confirma que ele foi digitado. */
+/* Aceita o número com ou sem o +55 e com ou sem o DDD.
+   Remove o código do país (55) quando ele aparece no número. Com 10 ou 11 dígitos começando com 55,
+   só remove se a caixa "sem o DDD" estiver marcada (pode ser DDD 55 ou código do país). */
 function normalizarTelefone(bruto, semDdd) {
   let d = bruto.replace(/\D/g, "");
-  if (semDdd && (d.length === 10 || d.length === 11) && d.startsWith("55")) d = d.slice(2);
-  if (!semDdd && (d.length === 12 || d.length === 13) && d.startsWith("55")) d = d.slice(2);
+  const codigoDoPais =
+    d.startsWith("55") && (d.length === 12 || d.length === 13 || (semDdd && (d.length === 10 || d.length === 11)));
+  if (codigoDoPais) d = d.slice(2);
   return d;
 }
 
@@ -49,7 +51,6 @@ function lerFormulario() {
   return {
     nome: $("f-nome").value.trim(),
     telefone: normalizarTelefone($("f-tel").value, $("f-sem-ddd").checked),
-    semDdd: $("f-sem-ddd").checked,
     tipo: document.querySelector('input[name="tipo"]:checked').value,
     endereco: $("f-end").value.trim(),
     pagamento: $("f-pag").value,
@@ -64,10 +65,8 @@ function validarPedido(d) {
     return "Há produtos indisponíveis no pedido. Remova-os para continuar.";
   }
   if (d.nome.length < 2) return "Informe seu nome.";
-  if (d.semDdd) {
-    if (d.telefone.length < 8 || d.telefone.length > 9) return "Informe o número sem DDD, com 8 ou 9 dígitos.";
-  } else if (d.telefone.length < 10 || d.telefone.length > 11) {
-    return "Informe o telefone com DDD, com 10 ou 11 dígitos.";
+  if (d.telefone.length < 8 || d.telefone.length > 11) {
+    return "Informe o telefone com DDD (10 ou 11 dígitos) ou sem DDD (8 ou 9 dígitos).";
   }
   if (d.tipo === "entrega" && d.endereco.length < 5) return "Informe o endereço para entrega.";
   if (!d.pagamento) return "Escolha a forma de pagamento.";
@@ -87,7 +86,7 @@ function montarMensagem(d) {
     "*Novo pedido*",
     "",
     `*Cliente:* ${d.nome}`,
-    `*Telefone:* ${d.telefone}${d.semDdd ? " (sem DDD)" : ""}`,
+    `*Telefone:* ${d.telefone}${d.telefone.length <= 9 ? " (sem DDD)" : ""}`,
     `*Tipo:* ${entrega ? "Entrega" : "Retirada no local"}`,
   ];
   if (entrega) linhas.push(`*Endereço:* ${d.endereco}`);
